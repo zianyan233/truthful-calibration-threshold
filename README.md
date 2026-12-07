@@ -1,6 +1,6 @@
 # An Exact Sublinear-Exponent Characterization for Approximately Truthful Calibration Measures
 
-![Zenodo DOI pending](https://img.shields.io/badge/Zenodo_DOI-pending-lightgrey)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24934448.svg)](https://doi.org/10.5281/zenodo.24934448)
 
 **Yuanhongde Wang** · December 2026 · cs.GT / cs.DS · [ORCID 0009-0002-0915-1481](https://orcid.org/0009-0002-0915-1481)
 
@@ -41,6 +41,6 @@ OPENBLAS_NUM_THREADS=1 python3 -B scripts/verify_probe.py | diff -u scripts/resu
 
 ## Citation and licenses
 
-Use the preferred preprint citation in [CITATION.cff](CITATION.cff). The Zenodo DOI is pending. [Preprint deposit metadata](.zenodo.json)
+Use the preferred preprint citation in [CITATION.cff](CITATION.cff) (Zenodo DOI: [`10.5281/zenodo.24934448`](https://doi.org/10.5281/zenodo.24934448)). [Preprint deposit metadata](.zenodo.json)
 
 The manuscript and its source are © 2026 Yuanhongde Wang, licensed under [CC BY 4.0](paper/LICENSE). The verification software and its accompanying documentation are covered by the [MIT License](LICENSE).
