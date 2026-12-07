@@ -1,0 +1,13 @@
+Exact dual identities on the full four-atom transcript space
+u=1/2 v=1 a=1/2 T=1..5 words=1364 signed=OK truthful=OK weight(T=5)=211/32
+u=1/3 v=1 a=1/7 T=1..5 words=1364 signed=OK truthful=OK weight(T=5)=15961/16807
+u=1/3 v=3/4 a=1/4 T=1..5 words=1364 signed=OK truthful=OK weight(T=5)=2101/1024
+u=2/3 v=1/3 a=1/5 T=1..5 words=1364 signed=OK truthful=OK weight(T=5)=4651/3125
+Sharp endpoint certificates, shifted score b=2/3
+q=1/2 a=1/2 T=1 gap=1/2 advantage=1 sharp_coefficient=2 alpha=5/2
+q=1/2 a=1/2 T=4 gap=65/16 advantage=1 sharp_coefficient=16/65 alpha=5/2
+q=2/3 a=2/3 T=5 gap=2882/243 advantage=1 sharp_coefficient=243/2882 alpha=5/2
+q=1/3 a=1/7 T=5 gap=15961/16807 advantage=1 sharp_coefficient=16807/15961 alpha=5/2
+Bounded positive-gap tests
+q=1/2 T=8 minimum_zeros=5 gap=23/64 advantage=1/32 stopped_upper=6113/8192 best_k=6
+q=1/3 T=9 minimum_zeros=7 gap=256/729 advantage=128/2187 stopped_upper=31035008/43046721 best_k=9

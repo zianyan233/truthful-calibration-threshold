@@ -1,0 +1,509 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An Exact Sublinear-Exponent Characterization for Approximately Truthful Calibration Measures},
+ pdfauthor={Yuanhongde Wang},pdfsubject={Sequential prediction and calibration},
+ pdfkeywords={cs.GT, cs.DS, calibration, approximate truthfulness}}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\Adv}{\operatorname{Adv}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\gap}{\Delta}
+\newcommand{\calF}{\mathcal F}
+\title{An Exact Sublinear-Exponent Characterization\\for Approximately Truthful Calibration Measures}
+\author{Yuanhongde Wang\thanks{Generative AI assisted in drafting the manuscript from the research probe
+and in preparing the verification code. Lean checks finite algebraic certificates, and Python
+independently evaluates finite examples using exact rational arithmetic. The probabilistic
+and asymptotic arguments are given as mathematical proofs in the text.}\\[3pt]
+\small\href{https://orcid.org/0009-0002-0915-1481}{ORCID 0009-0002-0915-1481}}
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For sequential binary prediction, we characterize the multiplicative slack compatible with
+completeness and soundness in the sense of Gokul, Hartline, Hu, Ullman, and Wu
+(SODA 2027). For each prescribed nonnegative sequence $h_T$, a calibration measure with
+truthfulness factor at most $1+e^{-h_T}$ exists exactly when $h_T=o(T)$. A bounded score
+achieves every such rate under arbitrary joint outcome laws. The converse holds for
+nonnegative scores of unrestricted range, even when the online comparisons use independent
+outcomes and only two prescribed interior reports. The proof expresses an offline
+distinguishing gap as a weighted sum of gains from predictable deviations. For the test
+pair of their Theorem~5.1 the resulting coefficient is $1/((1+q)^T-1)$, and an explicit
+shifted score attains equality at every horizon. For bounded scores tested against one
+fixed pair, we also determine the Gaussian transition in the largest gap attainable
+under an additive incentive budget.
+\end{abstract}
+
+\section{The exponent question}
+
+A forecaster knows the law of a binary sequence and reports the conditional probability
+of each outcome before observing it. An evaluator sees the resulting transcript.
+A calibration measure must give small expected loss to calibrated data and detect
+every fixed failure of calibration. Truthfulness asks how much the forecaster can gain
+by changing the reports. Gokul et al.\ proved that exact truthfulness is impossible
+even for independent outcomes. For each fixed $0<\varepsilon<1$, they achieved a
+multiplicative factor $1+\exp(-\Omega(T^{1-\varepsilon}))$ under arbitrary joint
+laws \cite[Corollaries 4.2 and 6.6]{gokul}. This leaves open, for example, whether one
+can use $T/\log(2T)$ as the exponent, or a positive multiple of $T$ on a sparse
+subsequence of horizons.
+
+The exponent $T/\log(2T)$ is attainable, although it eventually exceeds every
+fixed power $T^{1-\varepsilon}$ with $0<\varepsilon<1$. A positive linear exponent
+on infinitely many horizons is impossible. Our converse compares the
+truthful costs of several product experiments to the cost of a single calibrated
+offline law. Completeness controls that law even when a score can take arbitrarily
+large values as the horizon grows. On the positive side, a horizon-dependent
+threshold in the smooth-calibration and squared-loss construction of
+\cite[Section~6 and Appendix~B]{gokul} suffices. We give the concentration
+argument because the guarantee must hold even when the truthful expected squared
+loss is arbitrarily small.
+
+\paragraph{Model.}
+At horizon $T\ge1$ a measurable loss $L_T$ maps $([0,1]\times\{0,1\})^T$ to
+$[0,\infty)$. Write $E_M L$ for integration against a transcript law $M$, and $P^T$
+for $T$ independent draws from a one-round transcript law $P$. We use Definitions
+3.1--3.9 of \cite{gokul}. A law of $(R,Y)$ is calibrated if $\E[Y\mid R]=R$
+almost surely. The losses are \emph{complete} if $E_{P^T}L_T\to0$ for each calibrated
+$P$, and \emph{sound} if $\liminf_T E_{U^T}L_T>0$ for each fixed miscalibrated $U$.
+
+For the online comparison, fix a joint law $\Pi$ of $Y_1,\dots,Y_T$. A strategy
+consists of deterministic functions $S_t(Y_{<t})$ that may depend on $\Pi$.
+The truthful report is $p_t^*=\E_\Pi[Y_t\mid Y_{<t}]$ on histories of positive
+probability. A product outcome law has independent $Y_t\sim\Ber(p_t^*)$ with a
+fixed vector of means. With $R_*=\E_\Pi L_T(p^*,Y)$ and
+$R_S=\E_\Pi L_T(S(Y),Y)$, a multiplicative factor $\alpha$ means
+$R_*\le\alpha R_S$ for every admissible comparison, including $R_S=0$.
+Additive slack $\beta$ means $R_*-R_S\le\beta$. Write
+$A_T=\Adv_T^{\rm prod}(L_T)=\sup_{\Pi,S}(R_*-R_S)_+$ for product outcome laws.
+Offline independence concerns the \emph{pairs} $(R,Y)$, while product ground truth
+in an online comparison concerns the \emph{outcomes} $Y_t$.
+
+\begin{theorem}[Exponent characterization]\label{thm:rate}
+Fix any sequence $h_T\ge0$ and any two distinct $u,v\in(0,1)$. The following are equivalent.
+\begin{enumerate}
+\item $h_T/T\longrightarrow0$.
+\item There exists a complete and sound sequence of $[0,1]$-valued losses with factor
+$1+e^{-h_T}$ for every joint outcome law at every horizon.
+\item There exists a complete and sound sequence of nonnegative losses with factor
+$1+e^{-h_T}$ at all sufficiently large horizons for product outcome laws and strategies
+whose truthful and strategic reports belong to $\{u,v\}$.
+\end{enumerate}
+The equivalence also holds with additive slack $e^{-h_T}$ in both incentive conditions.
+\end{theorem}
+
+The score in the second assertion may depend on the entire prescribed rate. The
+offline definitions in the third assertion retain their quantifiers over all
+one-round laws. The proof in Section~\ref{sec:rate} needs only three fixed such laws.
+Section~\ref{sec:certificate} gives the stronger finite inequality behind the
+converse. Section~\ref{sec:stopped} treats the different question of maintaining
+one particular offline gap with a bounded score.
+
+\paragraph{Related work.}
+Haghtalab et al.\ constructed an approximately truthful sequential calibration
+measure \cite{haghtalab}. Qiao and Zhao studied the additional requirement that
+calibration control downstream decision losses \cite{qiao}. Dewasurendra derived
+an impossibility for perfect truthfulness from the structure of losses on realized
+paths \cite{dewasurendra}. Our quantitative benchmark throughout is version~2 of
+\cite{gokul}. Its Corollary~5.2 already implies the linear-exponent obstruction for
+bounded losses by conversion to an additive gain. The finite inequality below keeps
+the two reports fixed and handles unbounded ranges through a calibrated expectation.
+
+\section{A finite comparison with a calibrated envelope}\label{sec:certificate}
+
+For $u\in(0,1)$ and $v\in[0,1]\setminus\{u\}$ let $P$ be the law of reporting $u$
+against $\Ber(u)$, $B$ that of reporting $v$ against $\Ber(v)$, and $C$ that of
+reporting $u$ against $\Ber(v)$. Take $a>0$ with $P-aC\ge0$ coordinatewise and put
+\begin{equation}\label{eq:laws}
+ U=P+a(B-C),\qquad K=\frac{P+aB}{1+a},\qquad H=(1+a)^T-1 .
+\end{equation}
+Both $U$ and $K$ have unit mass. The mixture $K$ is calibrated because conditioning
+on either report selects the Bernoulli law with that mean. Let
+$\gap=E_{U^T}L-E_{P^T}L$ for a fixed horizon loss $L$.
+
+\begin{theorem}[Finite certificate]\label{thm:rows}
+With the laws in \eqref{eq:laws},
+\begin{align}
+ \gap &\le H A_T,\label{eq:add}\\
+ \gap &\le (1-\alpha^{-1})\big((1+a)^T E_{K^T}L-E_{P^T}L\big)
+ \label{eq:mult}
+\end{align}
+where the second inequality assumes a finite multiplicative factor $\alpha$.
+Both bounds require only product experiments with truthful and strategic reports
+in $\{u,v\}$. For $v=1$ and $0<a\le u$, the first bound admits equality and the
+second admits equality for every prescribed $\alpha>1$.
+\end{theorem}
+
+\begin{proof}[Proof of the inequalities]
+Replacing one coordinate at a time gives an identity of signed measures,
+\[
+ U^T-P^T
+ =a\sum_{m=1}^T U^{m-1}\otimes(B-C)\otimes P^{T-m}.
+\]
+Expand the prefix using $U=(P-aC)+aB$. Each term corresponds to a nonempty
+$J\subseteq[T]=\{1,\ldots,T\}$ with $m=\max J$. Before $m$, positions in $J$
+contribute $B$ and the others contribute $P-aC$. The coefficient is $a^{|J|}$.
+
+To realize this term online, give position $i$ mean $v$ on $J$, and mean $u$
+elsewhere, independently. Denote the truthful transcript law by $D_J$. Write
+$b_w(y)$ for the probability of $y$ under $\Ber(w)$. On reaching time $m$, switch the
+report from $v$ to $u$ with probability
+\begin{equation}\label{eq:gate}
+ g_J(y_{<m})=\prod_{\substack{i<m\\i\notin J}}
+       \left(1-a\frac{b_v(y_i)}{b_u(y_i)}\right).
+\end{equation}
+At every other position report truthfully. Each factor lies in $[0,1]$ by
+$P-aC\ge0$ and $u\in(0,1)$. This construction defines a convex mixture of admissible
+deterministic strategies. Choose $s$ uniformly in $[0,1]$ and switch when
+$s<g_J(y_{<m})$. The finitely many values of the gate partition the interval into
+finitely many deterministic rules up to null sets. Denote the mixture law by $D'_J$.
+
+On a switched path, multiplying the truthful prefix mass by $g_J$ replaces each
+unmarked $P$ by $P-aC$. At $m$ the signed change is $B-C$ and the remaining suffix
+has law $P^{T-m}$. Unswitched paths cancel. Expanding the truthful product laws as
+well gives
+\begin{align}
+ U^T-P^T &=\sum_{J\ne\varnothing} a^{|J|}(D_J-D'_J),\label{eq:signed}\\
+ (1+a)^T K^T-P^T &=\sum_{J\ne\varnothing} a^{|J|}D_J.\label{eq:honest}
+\end{align}
+The sums range over subsets of $[T]$. The coefficients have total $H$.
+Integrating $L$ in \eqref{eq:signed}, each row gains at most $A_T$. Under the
+factor hypothesis its gain is also at most $(1-1/\alpha)E_{D_J}L$ by linearity
+over the deterministic rules. Equation~\eqref{eq:honest} now gives \eqref{eq:mult}.
+All measures in these identities have finite support.
+\end{proof}
+
+\begin{corollary}[Sharp coefficient for the test in Theorem 5.1 of \cite{gokul}]
+\label{cor:sharp}
+Set $u=a=q\in(0,1)$ and $v=1$. The offline laws are
+\[
+ P=(1-q)\delta_{(q,0)}+q\delta_{(q,1)},\qquad
+ U=(1-q)\delta_{(q,0)}+q\delta_{(1,1)}.
+\]
+For $\gap_T(q)=E_{U^T}L-E_{P^T}L$, the largest universally valid coefficient in
+$A_T\ge c\,\gap_T(q)$ is $c=((1+q)^T-1)^{-1}$. It is attained at each horizon.
+At $T=4$ and $q=1/2$, the coefficient increases from $1/16$ to $16/65$.
+\end{corollary}
+
+\begin{proof}[Proof of sharpness in Theorem~\ref{thm:rows} and Corollary~\ref{cor:sharp}]
+Keep $u=q$, $v=1$ and allow $0<a\le q$. For a shift $b\ge0$, define on the full report interval
+\begin{equation}\label{eq:witness}
+ f_q(r,y)=1+\frac{r-y}{1-\min(r,q)},\qquad
+ L(r,y)=b+\prod_{t=1}^T f_q(r_t,y_t).
+\end{equation}
+The denominator is positive. At outcome zero the factor is at least one, and at
+outcome one its numerator over the common denominator is $r-\min(r,q)\ge0$.
+At a truthful conditional mean $r$, its conditional expectation is one.
+The product of the factors is therefore a mean-one martingale under truthful
+reporting for every joint outcome law. Every strategy pays at least $b$. On the
+deterministic all-ones outcome sequence, reporting $q$ makes a factor zero.
+Thus the product-law and joint-law advantages are both exactly one. For $b>0$
+the optimal factor in either model is $(b+1)/b$.
+
+The one-step means of $f_q$ under $P,B,C$ are $1,1,0$. Independence and
+\eqref{eq:laws} give $E_{U^T}L=b+(1+a)^T$ and $E_{P^T}L=E_{K^T}L=b+1$.
+Hence $\gap=H$. In \eqref{eq:mult} the right-hand side is
+$(1-b/(b+1))(b+1)H=H$. Taking $b=1/(\alpha-1)$ realizes any $\alpha>1$.
+
+For $a=q$ this proves the asserted optimum. The earlier coefficient was
+$(1-q)^{T-1}/(qT)$ \cite[Theorem~5.1]{gokul}. Its reciprocal exceeds $H$ for $T>1$,
+since $H=q\sum_{m=0}^{T-1}(1+q)^m$ and $1+q<(1-q)^{-1}$.
+At $q=1/2$ and $T=4$, $H=(3/2)^4-1=65/16$ while $qT/(1-q)^{T-1}=16$.
+\end{proof}
+
+The score in \eqref{eq:witness} is continuous in its reports and bounded at each
+fixed horizon. Dividing it by its maximum gives the same equality after scaling
+the additive quantities, and the same multiplicative factor. The extremal problem
+is at one horizon. Replacing a single loss in a complete and sound sequence by
+this bounded witness preserves both statistical limits.
+
+For example, when $T=2$ and $a=q=1/2$, the rows indexed by $\{1\},\{2\},\{1,2\}$
+have weights $1/2,1/2,1/4$. Their switches occur, respectively, at time one, at
+time two if $Y_1=0$, and at time two on every path. The gap $5/4$ of the witness
+equals the sum of the three weights.
+
+\section{Proof of the exponent characterization}\label{sec:rate}
+
+\subsection{Necessity on a fixed pair of interior reports}
+
+Suppose $h_T/T$ fails to converge to zero. Since $h_T\ge0$, some $c>0$ satisfies
+$h_T\ge cT$ on an infinite subsequence. Fix the prescribed distinct $u,v\in(0,1)$.
+Choose $0<a<1$ so small that $a b_v(y)<b_u(y)$ for both $y$ and $\log(1+a)<c$.
+Use this same $a$ and the same three laws $P,K,U$ from \eqref{eq:laws} at all horizons.
+The mass of report $u$ under $U$ is $1-a$, and
+\[
+ \E_U[Y\mid R=u]=\frac{u-av}{1-a}\ne u .
+\]
+Soundness for $U$ and completeness for $P$ give $\liminf_T\gap>0$.
+Completeness for $K$ gives $E_{K^T}L_T\to0$. If the factor in the third assertion of
+Theorem~\ref{thm:rate} holds eventually, apply \eqref{eq:mult} with
+$\alpha=1+e^{-h_T}$. Along the subsequence,
+\[
+ \gap\le e^{-h_T}(1+a)^T E_{K^T}L_T
+       \le e^{-(c-\log(1+a))T}E_{K^T}L_T\longrightarrow0 .
+\]
+For additive slack $e^{-h_T}$, \eqref{eq:add} directly gives
+$\gap\le H e^{-h_T}\to0$ there. Each conclusion contradicts the positive lower
+limit. In particular, the argument takes every statistical limit at a fixed law.
+
+\subsection{A score for each sublinear exponent}
+
+Write $\calF$ for the 1-Lipschitz functions from $[0,1]$ to $[-1,1]$. Define the
+normalized smooth calibration error and the average squared loss by
+\[
+ D_T(r,y)=\frac1T\sup_{f\in\calF}\left|\sum_{t=1}^T f(r_t)(y_t-r_t)\right|,
+ \qquad B_T(r,y)=\frac1T\sum_{t=1}^T(r_t-y_t)^2 .
+\]
+Both take values in $[0,1]$. The supremum is measurable, for instance by taking a
+countable dense subset of the compact class $\calF$ in the uniform norm.
+For $h_T=o(T)$ set
+\[
+ Q=64\big(h_T+\log(2T)+4\big),\qquad \tau=\sqrt{Q/T},\qquad \lambda=1/T.
+\]
+Use the loss
+\begin{equation}\label{eq:score}
+ L_T=\frac{(D_T-\tau)_++\lambda B_T}{1+\lambda}.
+\end{equation}
+It is bounded by one. At horizons where $\tau>1$ the first term vanishes, so the
+loss is a positive multiple of the proper squared loss. There are only finitely
+many such horizons.
+
+\begin{lemma}[Truthful smooth error above threshold]\label{lem:concentration}
+Under any joint outcome law, let $\bar V=T^{-1}\sum_{t=1}^T\E[p_t^*(1-p_t^*)]$.
+For $Q,\tau$ as above with $\tau\le1$,
+\[
+ \E(D_T(p^*,Y)-\tau)_+\le e^{-Q/32}\bar V .
+\]
+\end{lemma}
+
+\begin{proof}
+Set $X_t=Y_t-p_t^*$ and $M_{z,j}=\sum_{t\le j}\ind_{\{p_t^*\ge z\}}X_t$ for
+$0\le z\le1$. Write $M_z=M_{z,T}$ and
+$w=(\delta_0+\mathrm{Leb}_{[0,1]})/2$. Each Lipschitz test is absolutely continuous
+with $|f'|\le1$ almost everywhere. Inserting
+$f(r)=f(0)+\int_0^r f'(z)\,dz$ gives the pathwise estimate
+\begin{equation}\label{eq:integral}
+ TD_T\le |M_0|+\int_0^1 |M_z|\,dz=2\int|M_z|\,dw(z).
+\end{equation}
+
+At a fixed $z$, the martingale increments $\xi_j=\ind_{\{p_j^*\ge z\}}X_j$
+have magnitude at most one and conditional variance $v_j\le p_j^*(1-p_j^*)$.
+Let $s=\tau/4$ and $d=s^2e^s/2\le s^2$. Taylor's formula on $[-s,s]$ gives
+$\E[e^{\pm s\xi_j}\mid Y_{<j}]\le1+dv_j$. Applying this to the two
+exponentials defining $\cosh$ yields, for $G_j=\cosh(sM_{z,j})-1$,
+\[
+ \E[G_j\mid Y_{<j}]\le(1+dv_j)G_{j-1}+dv_j
+                    \le(1+d)G_{j-1}+dv_j .
+\]
+Here $0\le v_j\le1$ and $G_{j-1}\ge0$. Iteration starting from $G_0=0$ gives
+$\E G_T\le d e^{dT}\sum_j\E v_j\le d e^{dT}T\bar V$, uniformly in $z$.
+
+If $D_T\ge\tau$, monotonicity and convexity of $x\mapsto\cosh(sx)-1$ on
+$[0,\infty)$ and \eqref{eq:integral} give
+\[
+ \cosh(sT\tau/2)-1\le\int\big(\cosh(sM_z)-1\big)\,dw(z).
+\]
+Markov's inequality and the bound on $\E G_T$ give
+\[
+ \Prob(D_T\ge\tau)\le \frac{d e^{dT}T\bar V}{\cosh(sT\tau/2)-1}.
+\]
+We have $sT\tau/2=Q/8$, $dT\le Q/16$,
+and $\cosh x-1\ge e^x/4$ for $x\ge2$. Since $0\le D_T\le1$,
+\[
+ \E(D_T-\tau)_+\le\Prob(D_T\ge\tau)
+ \le (Q/4)e^{-Q/16}\bar V\le e^{-Q/32}\bar V .
+\]
+For the final step, $\log(Q/4)\le Q/32$ at $Q=256$ and the difference
+$Q/32-\log(Q/4)$ increases thereafter. Our choice gives $Q\ge256$.
+\end{proof}
+
+For any predictable report $r_t$, conditional squared loss has expectation
+$p_t^*(1-p_t^*)+(r_t-p_t^*)^2$. Thus every strategy has expected loss at least
+$\lambda\bar V/(1+\lambda)$. Lemma~\ref{lem:concentration} bounds truthful
+expected loss by $(\lambda+e^{-Q/32})\bar V/(1+\lambda)$ for $\tau\le1$.
+Since $T e^{-Q/32}\le e^{-h_T}$, these bounds give the stated multiplicative
+guarantee, including $\bar V=0$, when truth pays zero. For $\tau>1$ properness
+gives factor one.
+
+It remains to check these losses on independent transcript pairs. For a calibrated
+law, \eqref{eq:integral} applies pathwise with $R_t$ in place of $p_t^*$ and
+$Y_t-R_t$ in place of $X_t$. Each $M_z$ is a sum of independent centered variables
+of magnitude at most one. Its expected absolute value is at most $\sqrt T$
+by the second moment bound. Integrating gives $\E D_T\le2/\sqrt T$.
+Since $\lambda\to0$, \eqref{eq:score} is complete.
+
+Under a fixed miscalibrated law, the finite signed measure
+$\nu(A)=\E[\ind_{\{R\in A\}}(Y-R)]$ is nonzero by conditional expectation.
+The intervals $[0,z]$ determine finite measures on $[0,1]$, so one of them has
+nonzero $\nu$-mass. Its indicator is the pointwise limit of bounded continuous
+piecewise-linear functions equal to one on $[0,z]$ and tapering to zero within
+$1/n$ to its right (restricted to $[0,1]$). Bounded convergence for $|\nu|$
+gives a function with nonzero integral. Rescaling yields $f\in\calF$ with
+$|\int f\,d\nu|>0$. For this one test, Jensen's inequality gives
+$\E D_T\ge |\int f\,d\nu|$ at every horizon. Now $(D_T-\tau)_+\ge D_T-\tau$
+and $\tau,\lambda\to0$, which proves soundness.
+
+This proves the first implication in Theorem~\ref{thm:rate}. The joint-law
+guarantee includes the restricted product comparisons. Finally, $R_S\le1$ for
+the constructed loss, so $R_*-R_S\le e^{-h_T}R_S\le e^{-h_T}$. This proves
+additive sufficiency and completes the characterization.
+
+\section{One fixed offline gap for bounded scores}\label{sec:stopped}
+
+Fix $q\in(0,1)$ and the laws $P,U$ in Corollary~\ref{cor:sharp}. Rescaling the
+sharpness witness to $[0,1]$ preserves the coefficient, but the resulting gap can
+shrink with $T$. To require a positive gap at this fixed pair, define
+\[
+ F_T(\beta)=\sup\{\gap_T(q): 0\le L\le1,\ \Adv_T^{\rm prod}(L)\le\beta\}.
+\]
+Set $p=1-q$, $d=\log(1/p)$, and write $Z_n\sim\Bin(n,p)$ with $Z_0=0$.
+Here $Z_n$ counts zeros in $n$ draws from $\Ber(q)$.
+
+\begin{theorem}[Stopped bounds and Gaussian transition]\label{thm:gauss}
+For $0<\beta\le1$ let $\ell=\lceil\log(1/\beta)/d\rceil$. With empty sums equal
+to zero, define
+\begin{equation}\label{eq:weight}
+ W_{T,k}=q\sum_{m=0}^{T-1}\;\sum_{\substack{0\le j\le m\\j<k}}
+         \binom{m}{j}q^{m-j}\le p^{-k}-1 .
+\end{equation}
+Then
+\begin{equation}\label{eq:sandwich}
+ \Prob(\ell\le Z_T<T)\le F_T(\beta)
+ \le\min_{0\le k\le T}\{\Prob(Z_{T-1}\ge k)+\beta W_{T,k}\}.
+\end{equation}
+For any sequence $0<\beta_T\le1$ and $x\in[-\infty,\infty]$,
+\begin{equation}\label{eq:normal}
+ \frac{\log(1/\beta_T)/d-pT}{\sqrt{Tp(1-p)}}\longrightarrow x
+ \quad\Longrightarrow\quad
+  F_T(\beta_T)\longrightarrow 1-\Phi(x),
+\end{equation}
+where $\Phi$ is the standard normal
+distribution function with its usual values at infinity. The same finite bounds
+and limits hold when the budget constrains strategic gains under all joint laws.
+\end{theorem}
+
+\begin{proof}
+For the lower bound, give loss one to a transcript precisely when every pair is
+$(q,0)$ or $(1,1)$, there are at least $\ell$ zeros, and there is at least one one.
+The last condition excludes the only transcript supported by both $P^T$ and
+$U^T$. The resulting offline gap is $\Prob(\ell\le Z_T<T)$.
+
+Under any joint law, at most one truthful path can satisfy these conditions.
+At each prefix the conditional mean determines whether the path can continue. A mean of $q$ requires zero, a mean of $1$ requires
+one, and every other mean rules out acceptance.
+A path containing $j$ zeros has truthful probability $p^j$. Consequently truthful
+loss and strategic advantage are at most $p^\ell\le\beta$. If $0\le\ell<T$,
+choose a product law with $\ell$ means $q$ and the rest $1$.
+The accepting path has probability $p^\ell$, while reporting $q$ throughout
+always gives loss zero. This attains the exact advantage $p^\ell$ for this test.
+For $\ell\ge T$ the test is zero.
+
+For the upper bound, generate iid $\Ber(q)$ outcomes. Use the offline reporting
+rule of $U$ until the $k$th zero, then report $q$ at all remaining rounds.
+Write $V_k$ for the resulting law, with $V_0=P^T$. Coupled through the outcomes,
+$V_k$ and $U^T$ agree unless the first $T-1$ positions include at least $k$ zeros.
+Since the loss lies in $[0,1]$,
+\begin{equation}\label{eq:couple}
+ E_{U^T}L-E_{V_k}L\le\Prob(Z_{T-1}\ge k).
+\end{equation}
+
+To compare $V_k$ with $P^T$, allow at most $m$ initial rounds of the stopped
+rule, using $P$ for the remainder. As $m$ increases from $0$ to $T$, telescope
+the successive differences. An active prefix of length $m$ contains $j<k$
+zeros, has $U$-mass $p^jq^{m-j}$, and is followed in the increment by
+$q(B-C)\otimes P^{T-m-1}$. Realize the increment for this prefix by an online
+product law whose first $m$ means are the prescribed reports on that prefix,
+with mean $1$ at round $m+1$ and $q$ thereafter. At $m+1$, report $q$ precisely
+on that prefix and otherwise report truthfully. The online probability of
+reaching it is $p^j$, since its ones are certain. Thus the signed online row
+gets coefficient $q^{m-j+1}$. Summing all $\binom mj$ prefixes and all $m$
+gives total weight $W_{T,k}$. Each row has gain at most $\beta$, so
+$E_{V_k}L-E_{P^T}L\le\beta W_{T,k}$. Adding \eqref{eq:couple} proves
+\eqref{eq:sandwich}. At $k=T$ the coupling term is zero and
+$W_{T,T}=(1+q)^T-1$, recovering the full certificate.
+
+To bound the weight, extend the nonnegative sum in $m$ to infinity. Differentiating
+the geometric series $j$ times and dividing by $j!$ gives
+$\sum_{m=j}^{\infty}\binom mj q^{m-j}=p^{-j-1}$.
+Hence $W_{T,k}\le q\sum_{j=0}^{k-1}p^{-j-1}=p^{-k}-1$.
+
+For finite $x$ in \eqref{eq:normal}, take $k=\ell-\lceil T^{1/4}\rceil$, which
+lies in $[0,T]$ eventually. Since $\log(1/\beta_T)/d>\ell-1$, we have
+$\beta_T p^{-k}\le\exp(d(1-\lceil T^{1/4}\rceil))\to0$.
+The thresholds $\ell$ for $Z_T$ and $k$ for $Z_{T-1}$ both standardize to $x$ since
+their difference is $o(\sqrt T)$, and the two binomial means differ by $p$.
+The central limit theorem gives the common tail limit $1-\Phi(x)$, and
+$\Prob(Z_T=T)=p^T\to0$. The bounds in \eqref{eq:sandwich} squeeze $F_T$ to
+this limit. For $x=+\infty$, compare by monotonicity in $\beta$ with
+$\beta_T(z)=\exp[-d(pT+z\sqrt{Tp(1-p)})]$ for any finite $z$ at large $T$.
+Eventually $\beta_T\le\beta_T(z)$. Sending $z\to+\infty$ gives zero.
+For $x=-\infty$ reverse the inequality and send $z\to-\infty$ to obtain one.
+The lower witness obeys the joint-law budget and every row in the upper proof
+is a product comparison, proving the last assertion as well.
+\end{proof}
+
+For $\beta_T=e^{-cT}$, the critical exponent for this fixed pair is
+$c=p\log(1/p)$. At the critical exponent the limit is $1/2$, and deviations in
+$\log(1/\beta_T)$ of order $\sqrt T$ give the other Gaussian tail values. This
+problem requires separation for one pair only. Theorem~\ref{thm:rate} requires a
+single score sequence to separate every fixed miscalibrated law from calibration.
+
+\section{Finite checks and scope}
+
+The Python verifier checks \eqref{eq:signed} and \eqref{eq:honest} on all four
+report--outcome atoms, including zero-mass coordinates. For each of four rational
+triples $(u,v,a)$ it enumerates all $4^T$ words at every $1\le T\le5$.
+It also evaluates \eqref{eq:witness} at shift $b=2/3$. Table~\ref{tab:checks}
+gives two bounded tests. Each row uses $\beta=p^\ell$ and minimizes the right
+side of \eqref{eq:sandwich} over every integer $k$ from $0$ to $T$. A lower
+witness and a stopped upper bound can give distinct finite values.
+
+\begin{table}[ht]
+\centering
+\caption{Exact gaps and stopped upper bounds for one fixed pair.}\label{tab:checks}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$q$ & $T$ & $\ell$ & $\beta$ & Witness gap & Upper bound & Minimizing $k$\\
+\midrule
+$1/2$ & 8 & 5 & $1/32$ & $23/64$ & $6113/8192$ & 6\\
+$1/3$ & 9 & 7 & $128/2187$ & $256/729$ & $31035008/43046721$ & 9\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The accompanying Lean file proves the ordered subset identities for arbitrary
+real atom masses, the gate cancellation, the shifted-score identities, and
+finite weighted gain inequalities. It checks the truthful risk on finite forecast
+trees, the stopped-law recursion, the binomial coupling, the geometric bound on the
+rational weights, and both minima in the table. The interpretation of these rows as predictable strategies and the
+asymptotic results are proved in the preceding sections.
+
+\paragraph{Scope of the other two research tracks.}
+Track~1 examined fair division with signed additive item utilities and a
+nonnegatively valued cake. Aziz et al.\ prove existence of envy-freeness for
+mixed resources (EFM) on this domain \cite[Theorem~4.1]{aziz}. When the envying
+agent values the other's cake at zero, the relaxed comparison is on indivisibles
+after removing at most one item from either bundle. Requiring the stronger EFXM condition for every relevant item
+already fails for chores alone. The extension to doubly monotone item utilities remains open
+in this investigation \cite[Section~5]{aziz}.
+
+Track~2 examined reconstruction of an unknown connected, unweighted, undirected
+graph on known vertices from adaptive pair-distance queries. For $n$ vertices
+and degree bound $D$, Buraczewski and Gawrychowski give a zero-error randomized
+algorithm using $n^{4/3}(D\log n)^{O(\log\log n)}$ expected queries
+\cite{graph}. Their Appendix~B concerns the restriction that Voronoi centers lie
+in the current subset. The bounded-degree lower bound recorded for general adaptive queries is
+$\Omega(n\log n)$, already for trees. The new bounds proved here concern
+Track~3, sequential calibration.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,42 @@
+Build verified on 2026-12-07
+An Exact Sublinear-Exponent Characterization for Approximately Truthful Calibration Measures
+Yuanhongde Wang · ORCID 0009-0002-0915-1481
+
+Paper
+  pdfTeX 1.40.25 and BibTeX 0.99d (TeX Live 2023/Debian).
+  From paper/, pdflatex -halt-on-error main.tex, bibtex main, and two further
+  identical pdflatex passes each exited 0. The final logs contain 0 errors,
+  0 warnings, 0 undefined references or citations, and 0 overfull or underfull boxes.
+  A separate build from the two source files in an empty directory produced
+  identical extracted text on all 8 pages and clean final TeX and BibTeX logs.
+  PDF author, title, ORCID annotation, and all 6 bibliographic links checked.
+
+Lean
+  Lean 4.33.1 and Mathlib v4.33.1. From the repository root:
+  PATH="$HOME/.elan/bin:$PATH" lake --dir "$HOME/open-math-agents/.oma/formal-conjectures" env lean lean/TruthfulCalibrationThreshold.lean
+  Exit 0. The existing Lean environment was mounted read-only.
+  0 warnings, 0 sorry or admit placeholders. Every public theorem was audited.
+  All 27 axiom reports contain exactly [propext, Classical.choice, Quot.sound].
+  lean/verification.log preserves the complete checker output.
+  The formalization covers finite certificates. The exponent equivalence and
+  Gaussian limit are proved analytically in paper/main.tex.
+
+Python
+  Python 3.12.3, standard library, OPENBLAS_NUM_THREADS=1.
+  OPENBLAS_NUM_THREADS=1 python3 -B scripts/verify_probe.py | diff -u scripts/results.txt -
+  With Bash pipefail enabled, the verifier and diff both exited 0.
+  The archived output also matches the source probe's results.txt byte for byte.
+  Four parameter triples, 1,364 transcript coordinates each across T=1..5.
+  Four shifted-score cases and all 19 stopping levels across T=8 and T=9.
+
+Release files
+  CITATION.cff validated against the CFF 1.2.0 schema. Zenodo metadata parsed
+  as JSON and checked for the title, ORCID, license and preprint resource type.
+  Code is MIT. The paper is CC BY 4.0. The Zenodo DOI is pending.
+  Correspondence is a local draft. No email, push, or deposit was made.
+
+SHA-256 of delivered artifacts
+  c0cb0ec497807a2cffb9d13b8dff403c9dd9b3ceaf20e5fd2c6a62e740aa8998  paper/main.pdf
+  4633ba286188c902d6d3f1f0c1a31451b6a8b650f0fdb1548f83cf9be5cd3346  lean/TruthfulCalibrationThreshold.lean
+  537a787de0a88a1cbef77d4d917236dc4193323b4b0b24ea6728f43bd01f4694  lean/verification.log
+  e88de0abc9faca70045ea86772cc32cb43f149658cafc9541024093ad229a512  scripts/results.txt

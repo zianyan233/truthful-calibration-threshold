@@ -1,0 +1,27 @@
+{
+  "title": "An Exact Sublinear-Exponent Characterization for Approximately Truthful Calibration Measures",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "description": "A complete and sound sequential calibration measure with truthfulness factor at most 1 + exp(-h(T)) exists exactly when the prescribed nonnegative exponent is sublinear. A finite signed-measure identity gives a sharp coefficient for the offline test of Gokul et al. The preprint also gives a Gaussian transition for a fixed test pair. The accompanying Lean and Python verification code is licensed under MIT.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "sequential prediction",
+    "calibration measures",
+    "approximate truthfulness",
+    "cs.GT",
+    "cs.DS"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.48550/arXiv.2608.21348",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}
