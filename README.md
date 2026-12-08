@@ -6,17 +6,19 @@
 
 For each prescribed nonnegative exponent $h(T)$, a complete and sound sequential calibration measure can have truthfulness factor at most $1+e^{-h(T)}$ exactly when $h(T)=o(T)$. Bounded scores attain these rates under any joint outcome law. The converse applies to nonnegative scores of unrestricted range even for independent outcomes and any two fixed, distinct interior report values. The definitions and benchmark come from Gokul, Hartline, Hu, Ullman, and Wu. [SODA 2027 preprint, version 2](https://arxiv.org/abs/2608.21348v2)
 
-For the offline test pair in their Theorem 5.1, the optimal coefficient is $1/((1+q)^T-1)$. A shifted product score attains equality for every horizon. At $T=4$ and $q=1/2$ the coefficient improves from $1/16$ to $16/65$. A separate theorem gives the Gaussian transition for a bounded loss evaluated on one fixed offline pair. [Read the paper](paper/main.pdf)
+For the offline test pair in their Theorem 5.1, the optimal coefficient is $1/((1+q)^T-1)$. A shifted product score attains equality for every horizon. At $T=4$ and $q=1/2$ the coefficient improves from $1/16$ to $16/65$. A separate theorem gives the Gaussian transition for a bounded loss evaluated on one fixed offline pair. [Read the paper](paper/main.pdf) · [End-to-end Lean 4 audit](lean/END_TO_END_AUDIT.md) · [Lean 4 proof](lean/EndToEnd.lean)
+
+> **End-to-End Lean 4.33.1 + Mathlib Verification:** [EndToEnd.lean](lean/EndToEnd.lean) (`1,704` lines, `123` axiom-checked theorems) formalizes forecast transcripts, joint/product outcome laws, completeness, soundness, and approximate truthfulness, proving **Theorem 1** ($h(T)/T \to 0$ iff dichotomy), **Theorem 2**, and **Corollary 3** (`((1+q)^T-1)^{-1}`) with `-DwarningAsError=true`, zero `sorry`, and standard axioms only. Lemma 4 and Theorem 5 remain outside `EndToEnd.lean`; see [END_TO_END_AUDIT.md](lean/END_TO_END_AUDIT.md).
 
 ## Files
 
 | Artifact | Contents |
 | --- | --- |
 | [Manuscript](paper/main.tex) and [bibliography](paper/references.bib) | Proofs of the classification, the sharp coefficient, and the fixed-pair transition. Section 5 records the scope of the other research tracks. |
-| [Lean formalization](lean/TruthfulCalibrationThreshold.lean) and [axiom report](lean/verification.log) | Finite identities, inequalities, and exact stopping-level comparisons. The asymptotic analysis is in the manuscript. |
+| [End-to-end Lean 4](lean/EndToEnd.lean), [audit](lean/END_TO_END_AUDIT.md), and [axiom log](lean/end_to_end_verification.log) | Full end-to-end Lean 4.33.1 + Mathlib formalization (`1,704` lines, `123` theorems) of Theorem 1, Theorem 2, and Corollary 3 (`-DwarningAsError=true`, zero `sorry`, standard axioms only). |
+| [Scalar Lean module](lean/TruthfulCalibrationThreshold.lean) and [axiom report](lean/verification.log) | Finite algebraic identities, inequalities, and exact stopping-level checks (including component checks for Theorem 5). |
 | [Exact Python verifier](scripts/verify_probe.py) and [reference output](scripts/results.txt) | Rational enumeration of transcript laws and predictable deviations, endpoint witnesses, and every stopping level at horizons eight and nine. |
-| [Build status](BUILD_STATUS.txt) | Tool versions, verification results, and local release status. |
-| [Correspondence draft](docs/author_email_draft.md) | Local draft addressed to the five authors of the SODA paper. |
+| [Build status](BUILD_STATUS.txt) | Tool versions, verification results, and release status. |
 
 ## Reproduce the checks
 
@@ -29,6 +31,7 @@ From the repository root, build the paper with pdfLaTeX and BibTeX.
 Check the Lean source using Lean 4.33.1 and Mathlib v4.33.1. The following command uses the existing Mathlib installation. Run it from this repository so that the source path resolves here.
 
 ```sh
+PATH="$HOME/.elan/bin:$PATH" lake --dir "$HOME/open-math-agents/.oma/formal-conjectures" env lean -DwarningAsError=true lean/EndToEnd.lean
 PATH="$HOME/.elan/bin:$PATH" lake --dir "$HOME/open-math-agents/.oma/formal-conjectures" env lean lean/TruthfulCalibrationThreshold.lean
 ```
 
